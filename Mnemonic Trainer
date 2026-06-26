@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MnemonicTrainerApp());
+
+class MnemonicTrainerApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Mnemonic Trainer',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: MnemonicTrainerPage(),
+    );
+  }
+}
+
+class MnemonicTrainerPage extends StatefulWidget {
+  @override
+  _MnemonicTrainerPageState createState() => _MnemonicTrainerPageState();
+}
+
+class _MnemonicTrainerPageState extends State<MnemonicTrainerPage> {
+  final List<String> words = [
+    'Orange',
+    'Log',
+    'Wolf',
+    'Harmony',
+    'Tree',
+    'Food',
+    'Beetle',
+    'Star',
+    'Iris',
+    'Yoga'
+  ];
+
+  int currentIndex = 0;
+  bool showAnswer = false;
+
+  void nextWord() {
+    setState(() {
+      currentIndex = (currentIndex + 1) % words.length;
+      showAnswer = false;
+    });
+  }
+
+  void toggleAnswer() {
+    setState(() {
+      showAnswer = !showAnswer;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String currentWord = words[currentIndex];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Mnemonic Trainer'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Text(
+              'Next word:',
+              style: TextStyle(fontSize: 24),
+            ),
+            SizedBox(height: 20),
+            GestureDetector(
+              onTap: toggleAnswer,
+              child: Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.blueAccent.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.blueAccent),
+                ),
+                child: Center(
+                  child: Text(
+                    showAnswer ? currentWord : 'Tap to reveal',
+                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 40),
+            ElevatedButton(
+              onPressed: nextWord,
+              child: Text('Next word'),
+            ),
+            SizedBox(height: 20),
+            Text(
+              'Total words: ${words.length}',
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              'Current index: ${currentIndex + 1}',
+              style: TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
